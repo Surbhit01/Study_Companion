@@ -27,10 +27,6 @@ class StudyCompanion():
     def question_generator(self) -> Agent:
         return Agent(config=self.agents_config['question_generator'], verbose=True, tools=[SerperDevTool()])
 
-    # @agent
-    # def content_verifier(self) -> Agent:
-    #     return Agent(config=self.agents_config['content_verifier'], verbose=True, tools=[SerperDevTool()])
-
     @task
     def intent_recognizing_task(self) -> Task:
         return Task(config=self.tasks_config['intent_recognizing_task'], output_file='outputs/0_intent_recognizing_task_report.md')
@@ -46,11 +42,6 @@ class StudyCompanion():
     @task
     def question_generator_task(self) -> Task:
         return Task(config=self.tasks_config['question_generator_task'], output_file='outputs/3_question_generator_task_report.md')
-
-    # @task
-    # def content_verification_task(self) -> Task:
-    #     print("Creating Content Verification Task")
-    #     return Task(config=self.tasks_config['content_verification_task'], output_file='outputs/4_content_verification_task_report.md')
         
     @crew
     def crew(self) -> Crew:
